@@ -18,26 +18,27 @@ Features include:
 
 ## Table of Contents
 <!-- Start Generated markdown-toc -->
-- [Table of Contents](#table-of-contents)
-- [Installation Instructions](#installation-instructions)
-- [API](#api)
-  * [@psenger/markdown-fences](#psengermarkdown-fences)
-    + [@psenger/markdown-fences~readContents(file) ⇒ Promise.&lt;string&gt;](#psengermarkdown-fencesreadcontentsfile-%E2%87%92-promiseltstringgt)
-    + [@psenger/markdown-fences~writeContents(file, content, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fenceswritecontentsfile-content-options-%E2%87%92-promiseltvoidgt)
-    + [@psenger/markdown-fences~injectJsDoc(markdownContent, files, [jsDocOptions]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectjsdocmarkdowncontent-files-jsdocoptions-%E2%87%92-promiseltstringgt)
-    + [@psenger/markdown-fences~injectFileFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectfilefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
-    + [@psenger/markdown-fences~injectCodeFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectcodefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
-    + [@psenger/markdown-fences~injectToc(markdownContent) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjecttocmarkdowncontent-%E2%87%92-promiseltstringgt)
-    + [@psenger/markdown-fences~generateMarkDownFile(markdownFile, [newMarkdownFile], baseDir, indexes, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fencesgeneratemarkdownfilemarkdownfile-newmarkdownfile-basedir-indexes-options-%E2%87%92-promiseltvoidgt)
-- [JavaScript Documentation - Overrides](#javascript-documentation---overrides)
-- [JavaScript Documentation - JSDoc documentation is missing](#javascript-documentation---jsdoc-documentation-is-missing)
-- [Contributing](#contributing)
-  * [Rules](#rules)
-- [Deployment Steps](#deployment-steps)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
-  * [Dependencies](#dependencies)
-  * [Development Dependencies](#development-dependencies)`
+- [markdown-fences](#markdown-fences)
+  * [Table of Contents](#table-of-contents)
+  * [Installation Instructions](#installation-instructions)
+  * [API](#api)
+    + [@psenger/markdown-fences](#psengermarkdown-fences)
+      - [@psenger/markdown-fences~readContents(file) ⇒ Promise.&lt;string&gt;](#psengermarkdown-fencesreadcontentsfile-%E2%87%92-promiseltstringgt)
+      - [@psenger/markdown-fences~writeContents(file, content, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fenceswritecontentsfile-content-options-%E2%87%92-promiseltvoidgt)
+      - [@psenger/markdown-fences~injectJsDoc(markdownContent, files, [jsDocOptions]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectjsdocmarkdowncontent-files-jsdocoptions-%E2%87%92-promiseltstringgt)
+      - [@psenger/markdown-fences~injectFileFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectfilefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
+      - [@psenger/markdown-fences~injectCodeFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectcodefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
+      - [@psenger/markdown-fences~injectToc(markdownContent) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjecttocmarkdowncontent-%E2%87%92-promiseltstringgt)
+      - [@psenger/markdown-fences~generateMarkDownFile(markdownFile, [newMarkdownFile], baseDir, indexes, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fencesgeneratemarkdownfilemarkdownfile-newmarkdownfile-basedir-indexes-options-%E2%87%92-promiseltvoidgt)
+  * [JavaScript Documentation - Overrides](#javascript-documentation---overrides)
+  * [JavaScript Documentation - JSDoc documentation is missing](#javascript-documentation---jsdoc-documentation-is-missing)
+  * [Contributing](#contributing)
+    + [Rules](#rules)
+  * [Deployment Steps](#deployment-steps)
+  * [License](#license)
+  * [Acknowledgments](#acknowledgments)
+    + [Dependencies](#dependencies)
+    + [Development Dependencies](#development-dependencies)
 <!-- End Generated markdown-toc -->
 
 ## Installation Instructions
@@ -253,7 +254,9 @@ markdown-fences fruitful.
 
 ### Rules
 
-* Raise a ticket to the feature or bug can be discussed
+* Raise a ticket using one of the [GitHub issue templates](https://github.com/psenger/markdown-fences/issues/new/choose) so the feature or bug can be discussed:
+  * **Bug Report** ([`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)) — report bugs or unexpected behavior
+  * **Feature Request** ([`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)) — propose new features or enhancements
 * Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
 * You are expected to add a unit test or two to cover the proposed changes.
 * Please run the tests and make sure tests are all passing before submitting your pull request
@@ -309,17 +312,16 @@ This project directly uses the following open-source packages:
 
 ### Dependencies
 
-- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) - MIT License,
+- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) - MIT License
 - [markdown-toc](https://github.com/jonschlinkert/markdown-toc) - MIT License
 
 ### Development Dependencies
 
-- [auto-changelog](https://github.com/CookPete/auto-changelog) - MIT License,
-- [codecov](https://github.com/codecov/codecov-node) - MIT License,
-- [eslint](https://github.com/eslint/eslint) - MIT License,
-- [jest](https://github.com/jestjs/jest) - MIT License,
-- [license-checker](https://github.com/davglass/license-checker) - BSD-3-Clause License,
-- [rimraf](https://github.com/isaacs/rimraf) - ISC License,
-- [rollup](https://github.com/rollup/rollup) - MIT License,
-- [standard](https://github.com/standard/standard) - MIT License,
+- [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped) - MIT License
+- [auto-changelog](https://github.com/CookPete/auto-changelog) - MIT License
+- [eslint](https://github.com/eslint/eslint) - MIT License
+- [jest](https://github.com/jestjs/jest) - MIT License
+- [neostandard](https://github.com/neostandard/neostandard) - MIT License
+- [rimraf](https://github.com/isaacs/rimraf) - BlueOak-1.0.0 License
+- [rollup](https://github.com/rollup/rollup) - MIT License
 - [tmp](https://github.com/raszi/node-tmp) - MIT License

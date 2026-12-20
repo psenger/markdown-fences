@@ -6,7 +6,9 @@ markdown-fences fruitful.
 
 ### Rules
 
-* Raise a ticket to the feature or bug can be discussed
+* Raise a ticket using one of the [GitHub issue templates](https://github.com/psenger/markdown-fences/issues/new/choose) so the feature or bug can be discussed:
+  * **Bug Report** ([`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)) — use this to report bugs or unexpected behavior (automatically applies the `bug` label)
+  * **Feature Request** ([`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)) — use this to propose new features or enhancements (automatically applies the `enhancement` label)
 * Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
 * You are expected to add a unit test or two to cover the proposed changes.
 * Please run the tests and make sure tests are all passing before submitting your pull request
@@ -27,7 +29,7 @@ These are notes for deploying to NPM. I used `npmrc` to manage my NPM identities
 (`npm i npmrc -g` to install ). Then I created a new profile called `public` with
 (`npmrc -c public`) and then switch to it with `npmrc public`.
 
-* create an [issue](https://github.com/psenger/markdown-fences/issues)
+* create an [issue](https://github.com/psenger/markdown-fences/issues/new/choose) using the **Bug Report** or **Feature Request** template
 * create a branch based of `main` name it as recommended by github.
 * check our branch out, do the work.
 * Once done, your choirs
