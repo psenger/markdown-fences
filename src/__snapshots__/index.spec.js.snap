@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`@psenger/markdown-fences #injectCodeFencePosts Testing failed directory with language called out 1`] = `
 "# Start

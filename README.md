@@ -36,7 +36,6 @@ Features include:
     + [Rules](#rules)
   * [Deployment Steps](#deployment-steps)
   * [License](#license)
-  * [This product uses the following Open Source libraries and is subject to their License](#this-product-uses-the-following-open-source-libraries-and-is-subject-to-their-license)
   * [Acknowledgments](#acknowledgments)
     + [Dependencies](#dependencies)
     + [Development Dependencies](#development-dependencies)
@@ -255,7 +254,9 @@ markdown-fences fruitful.
 
 ### Rules
 
-* Raise a ticket to the feature or bug can be discussed
+* Raise a ticket using one of the [GitHub issue templates](https://github.com/psenger/markdown-fences/issues/new/choose) so the feature or bug can be discussed:
+  * **Bug Report** ([`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)) — report bugs or unexpected behavior
+  * **Feature Request** ([`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)) — propose new features or enhancements
 * Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
 * You are expected to add a unit test or two to cover the proposed changes.
 * Please run the tests and make sure tests are all passing before submitting your pull request
@@ -305,29 +306,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This product uses the following Open Source libraries and is subject to their License
-------
-
-* [documentation.js - ICS](https://github.com/documentationjs/documentation/blob/master/LICENSE)
-* [markdown-toc - MIT](https://github.com/jonschlinkert/markdown-toc/blob/master/LICENSE)
-
 ## Acknowledgments
 
 This project directly uses the following open-source packages:
 
 ### Dependencies
 
-- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) - MIT License,
+- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) - MIT License
 - [markdown-toc](https://github.com/jonschlinkert/markdown-toc) - MIT License
 
 ### Development Dependencies
 
-- [auto-changelog](https://github.com/CookPete/auto-changelog) - MIT License,
-- [codecov](https://github.com/codecov/codecov-node) - MIT License,
-- [eslint](https://github.com/eslint/eslint) - MIT License,
-- [jest](https://github.com/jestjs/jest) - MIT License,
-- [license-checker](https://github.com/davglass/license-checker) - BSD-3-Clause License,
-- [rimraf](https://github.com/isaacs/rimraf) - ISC License,
-- [rollup](https://github.com/rollup/rollup) - MIT License,
-- [standard](https://github.com/standard/standard) - MIT License,
+- [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped) - MIT License
+- [auto-changelog](https://github.com/CookPete/auto-changelog) - MIT License
+- [eslint](https://github.com/eslint/eslint) - MIT License
+- [jest](https://github.com/jestjs/jest) - MIT License
+- [neostandard](https://github.com/neostandard/neostandard) - MIT License
+- [rimraf](https://github.com/isaacs/rimraf) - BlueOak-1.0.0 License
+- [rollup](https://github.com/rollup/rollup) - MIT License
 - [tmp](https://github.com/raszi/node-tmp) - MIT License
