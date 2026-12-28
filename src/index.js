@@ -155,7 +155,37 @@ const injectCodeFencePosts = async (markdownContent, baseDir, options = { log: f
 
   const END_CODE_FENCE_SECTION = (lang = '', file = '(.*)') => lang ? `<!--END_CODE_FENCE_SECTION:${lang}:file:${file}-->` : `<!--END_CODE_FENCE_SECTION:file:${file}-->`
 
-  const loadFileRegExp = /<!--START_CODE_FENCE_SECTION:(?:([^:]+):)?file:([^>]+?)-->/g
+  const START_PREFIX = '<!--START_CODE_FENCE_SECTION:'
+  const START_SUFFIX = '-->'
+  const FILE_MARKER = ':file:'
+
+  const findCodeFences = (content) => {
+    const found = []
+    let cursor = 0
+    while (cursor < content.length) {
+      const start = content.indexOf(START_PREFIX, cursor)
+      if (start === -1) break
+      const tagBodyStart = start + START_PREFIX.length
+      const end = content.indexOf(START_SUFFIX, tagBodyStart)
+      if (end === -1) break
+      const tagBody = content.slice(tagBodyStart, end)
+      cursor = end + START_SUFFIX.length
+      let lang = ''
+      let file = ''
+      if (tagBody.startsWith('file:')) {
+        file = tagBody.slice('file:'.length)
+      } else {
+        const markerIndex = tagBody.indexOf(FILE_MARKER)
+        if (markerIndex <= 0) continue
+        lang = tagBody.slice(0, markerIndex)
+        if (lang.includes(':')) continue
+        file = tagBody.slice(markerIndex + FILE_MARKER.length)
+      }
+      if (!file || file.includes('>')) continue
+      found.push({ lang, file })
+    }
+    return found
+  }
 
   const codeFencePostsRegExp = (lang, file) => {
     const pattern = lang
@@ -166,11 +196,7 @@ const injectCodeFencePosts = async (markdownContent, baseDir, options = { log: f
 
   const pathBuilder = (file) => path.join(baseDir, file)
 
-  const files = [...markdownContent.matchAll(loadFileRegExp)]
-    .reduce((acc, [, lang, file]) => {
-      acc.push({ lang: lang || '', file })
-      return acc
-    }, [])
+  const files = findCodeFences(markdownContent)
     .map(logFileName(options))
 
   const contentMap = await Promise.all(files.map(async ({ lang, file }) => {

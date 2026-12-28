@@ -63,7 +63,7 @@
     "jest": "^30.5.2",
     "neostandard": "^0.14.2",
     "rimraf": "^6.1.5",
-    "rollup": "^4.71.1",
+    "rollup": "^5.2.1",
     "tmp": "^0.2.7"
   },
   "dependencies": {
