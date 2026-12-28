@@ -4,9 +4,18 @@
   "description": "markdown-fences creates workflow activities which inject content into Markdown files with metadata tags.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./dist/index": "./dist/index.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "ci": "npm install --verbose && jest --ci --coverage",
-    "test": "npm run build && jest --config jest.config.cjs --verbose src",
+    "test": "npm run build && node --test test/entry-points.mjs && jest --config jest.config.cjs --verbose src",
     "test:cover": "jest --config jest.config.cjs --coverage --verbose src",
     "test:lint": "eslint src/index.js",
     "test:updatesnapshot": "jest --updateSnapshot",

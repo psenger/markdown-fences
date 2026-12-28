@@ -251,7 +251,8 @@ const generateMarkDownFile = async (markdownFile, newMarkdownFile, baseDir, inde
     closureWriteContents(newMarkdownFile)
   )(markdownFile)
 }
-module.exports = {
+
+export {
   readContents,
   writeContents,
   injectJsDoc,
