@@ -21,7 +21,7 @@
     "test:updatesnapshot": "jest --updateSnapshot",
     "security:audit": "npm audit --audit-level=high && npm audit signatures",
     "security:scan": "node scripts/scan-diff.mjs",
-    "build": "rollup --config",
+    "build": "npm run clean && rollup --config",
     "prebuild": "npm run clean",
     "clean": "rimraf coverage dist docs",
     "build:docs": "jsdoc src/index.js -d ./docs/ -u ./tutorials",

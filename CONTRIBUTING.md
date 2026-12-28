@@ -64,7 +64,8 @@ These are notes for deploying to npm. I used `npmrc` to manage my npm identities
 * Create a pull request to `master`.
 * Check out `master`.
 * `npm version patch -m "message here"` (or `minor` / `major`).
-* `npm publish --access public` (`prepublishOnly` runs `npm run security:audit && npm run build` automatically so `dist/` is always fresh and included via `"files": ["dist"]`).
+* Because `.npmrc` sets `ignore-scripts=true` (blocking automatic lifecycle hooks for supply-chain safety), run `npm run security:audit && npm run build` explicitly before publishing, or run `npm publish --access public --ignore-scripts=false`.
+* `dist/` is included in the published tarball via `"files": ["dist"]`.
 * Then switch to `dev`, merge `master` into `dev`, and push `dev` to `origin`.
 
 > **Future improvement — npm provenance (`--provenance`):** Publishing currently runs manually from a maintainer's machine. If publishing is later moved to GitHub Actions (on version tags), use `npm publish --provenance --access public` with npm Trusted Publishing so npmjs.com cryptographically verifies each release back to the exact repository commit.
