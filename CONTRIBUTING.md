@@ -64,6 +64,7 @@ These are notes for deploying to npm. I used `npmrc` to manage my npm identities
 * Create a pull request to `master`.
 * Check out `master`.
 * `npm version patch -m "message here"` (or `minor` / `major`).
+* **Do not skip documentation updates before tagging/publishing** — verify `docs/` (`npm run build:docs`), `README.md` (API, TOC, and Acknowledgments sections), and `THIRD_PARTY_NOTICES.md` are up to date, and remember to restore/regenerate `docs/` after running `npm test` if `clean` removes it.
 * Because `.npmrc` sets `ignore-scripts=true` (blocking automatic lifecycle hooks for supply-chain safety), run `npm run security:audit && npm run build` explicitly before publishing, or run `npm publish --access public --ignore-scripts=false`.
 * `dist/` is included in the published tarball via `"files": ["dist"]`.
 * Then switch to `dev`, merge `master` into `dev`, and push `dev` to `origin`.
