@@ -25,7 +25,8 @@
     "build:docs": "jsdoc src/index.js -d ./docs/ -u ./tutorials",
     "precommit": "npm run test:lint && npm test",
     "preversion": "npm test",
-    "version": "auto-changelog -p && git add CHANGELOG.md && npm run build && git add -A dist",
+    "version": "auto-changelog -p && git add CHANGELOG.md",
+    "prepublishOnly": "npm run build",
     "postversion": "git push && git push --tags && rm -rf build/temp"
   },
   "engineStrict": true,
