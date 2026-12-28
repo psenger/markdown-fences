@@ -246,6 +246,15 @@ describe('@psenger/markdown-fences', () => {
       expect(results).toMatchSnapshot()
       tmpobj.removeCallback()
     })
+    it('should handle repeated malformed code fence prefixes without catastrophic backtracking', async () => {
+      const input = '<!--START_CODE_FENCE_SECTION:file:=' + '<!--START_CODE_FENCE_SECTION:file:='.repeat(5000)
+      const tmpobj = tmp.dirSync()
+      const start = Date.now()
+      const results = await injectCodeFencePosts(input, tmpobj.name, { log: false })
+      expect(Date.now() - start).toBeLessThan(1000)
+      expect(results).toBe(input)
+      tmpobj.removeCallback()
+    })
   })
   describe('generateMarkDownFile', () => {
     it('full integration test', async () => {
