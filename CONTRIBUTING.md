@@ -1,55 +1,71 @@
 
 ## Contributing
 
-Thanks for contributing! 😁 Here are some rules that will make your change to
-markdown-fences fruitful.
+Thanks for contributing! Here are the rules that keep `markdown-fences` safe, secure, and maintainable.
 
 ### Rules
 
 * Raise a ticket using one of the [GitHub issue templates](https://github.com/psenger/markdown-fences/issues/new/choose) so the feature or bug can be discussed:
   * **Bug Report** ([`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)) — use this to report bugs or unexpected behavior (automatically applies the `bug` label)
   * **Feature Request** ([`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)) — use this to propose new features or enhancements (automatically applies the `enhancement` label)
-* Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
-* You are expected to add a unit test or two to cover the proposed changes.
-* Please run the tests and make sure tests are all passing before submitting your pull request
-* Do as the Romans do and stick with existing whitespace and formatting conventions (i.e., tabs instead of spaces, etc)
-  * we have provided the following: `.editorconfig` and `.eslintrc`
-  * Don't tamper with or change `.editorconfig` and `.eslintrc`
-* Please consider adding an example under examples/ that demonstrates any new functionality
+* Pull requests are welcome, **but must be accompanied by a ticket approved by the repo owner** before work begins.
+* You are expected to add unit tests covering your proposed changes (and keep test coverage from decreasing).
+* Do **not** commit generated `dist/` build artifacts in pull requests. `dist/` is git-ignored and rebuilt automatically during `npm test` and `prepublishOnly`.
+* Please run lint, security checks, and tests before submitting your pull request.
+* Stick with existing whitespace and formatting conventions:
+  * We provide `.editorconfig` and `eslint.config.mjs`.
+  * Do not tamper with or weaken `.editorconfig`, `eslint.config.mjs`, `.npmrc`, or `.github/workflows/*` without prior approval in an issue.
+* Please consider adding an example under `examples/` that demonstrates any new functionality.
 
-## Testing
+## Security & Supply-Chain Policy
 
-* All tests are expected to work
-* Tests are based off of `dist/index.js` **NOT** your src code. Therefore, you should BUILD it first.
+This package is published to npm, so every contribution is reviewed with supply-chain safety in mind:
+
+* **Keep PRs minimal and transparent** — explain *why* each file changed in the PR description.
+* **No unexpected dependencies or lockfile changes** — do not add, upgrade, or modify `dependencies`, `devDependencies`, `overrides`, or `package-lock.json` unless approved in the linked issue.
+* **No hidden or risky code** — avoid obfuscated code, invisible Unicode/bidirectional control characters, unexpected network calls, shell commands, or new npm lifecycle scripts (`preinstall`, `postinstall`, etc.).
+* **Never commit secrets or tokens** — Secret Scanning and Push Protection are enabled on the repository.
+* **`.npmrc` hardening** — `engine-strict=true` and `ignore-scripts=true` are enabled so dependency install scripts do not run automatically.
+* **Review & attribution** — External pull requests require maintainer approval before CI workflows run and are reviewed line by line (including CodeQL analysis). If a maintainer adapts or re-applies your changes on a controlled branch, you will still be credited via a `Co-authored-by` commit trailer.
+
+## Testing & Verification
+
+* Tests exercise the built bundles in `dist/`, so `npm test` runs `npm run build` first.
 * Coverage should not go down.
+* Local checks before opening a PR:
+  * `npm run test:lint` — ESLint across `src/index.js`, `src/index.mjs`, `test/entry-points.mjs`, and `scripts/scan-diff.mjs`
+  * `npm test` — builds `dist/`, runs native Node entry-point tests (`test/entry-points.mjs`), and runs the Jest suite
+  * `npm run test:cover` — checks Jest coverage
+  * `npm run security:audit` — runs `npm audit --audit-level=high` and `npm audit signatures`
+  * `npm run security:scan` — scans the git diff for risky patterns, secrets, and invisible Unicode characters (e.g., `node scripts/scan-diff.mjs --range master..HEAD`)
 
 ## Deployment Steps
 
-These are notes for deploying to NPM. I used `npmrc` to manage my NPM identities
-(`npm i npmrc -g` to install ). Then I created a new profile called `public` with
-(`npmrc -c public`) and then switch to it with `npmrc public`.
+These are notes for deploying to npm. I used `npmrc` to manage my npm identities (`npm i npmrc -g` to install), created a profile called `public` (`npmrc -c public`), and switched to it with `npmrc public`.
 
-* create an [issue](https://github.com/psenger/markdown-fences/issues/new/choose) using the **Bug Report** or **Feature Request** template
-* create a branch based of `main` name it as recommended by github.
-* check our branch out, do the work.
-* Once done, your choirs
-  * `npm run build`
-  * `npm run test:cover`
+* Create an [issue](https://github.com/psenger/markdown-fences/issues/new/choose) using the **Bug Report** or **Feature Request** template.
+* Create a branch based off `master` (name it as recommended by GitHub).
+* Check out your branch and do the work.
+* Once done, run your checks:
+  * `npm run security:audit`
   * `npm run test:lint`
+  * `npm test`
+  * `npm run test:cover`
   * `npx jsdoc2md ./src/index.js -d 3 | pbcopy`
-    * Replace all the content in the `API` section of the `README.md` between `<!-- Start Generated by documentation.js. Update this documentation by updating the source code. -->`
-      and `<!-- Stop Generated by documentation.js. -->` ( it is in your buffer )
-    * Update the read me as needed.
+    * Replace all the content in the `API` section of `README.md` between `<!-- Start Generated by documentation.js. Update this documentation by updating the source code. -->` and `<!-- Stop Generated by documentation.js. -->`
+    * Update `README.md` as needed.
   * `npx markdown-toc README.md | pbcopy`
-    * Replace all the content in the `Table of Contents` section of the `README.md` between `<!-- Start Generated markdown-toc -->` and `<!-- End Generated markdown-toc -->` ( it is in your buffer )
+    * Replace all the content in the `Table of Contents` section of `README.md` between `<!-- Start Generated markdown-toc -->` and `<!-- End Generated markdown-toc -->`
   * `node ./scripts/build-license-section-readme.js`
-    * this rebuilds the file `THIRD_PARTY_NOTICES.md` and puts in your buffer the information you need to update in the `README.md`
+    * Rebuilds `THIRD_PARTY_NOTICES.md` and copies the text to update `README.md`.
   * `npm run build:docs`
-  * commit to your branch to GitHub
-* Optional - create a pull request from branch to `dev` - if you need integration tests.
-* Optional - create a pull request from `dev` to `main`
-* check out `main`
-* `npm version patch -m "message here" or minor`
-* `npm publish --access public`
-* Then switch to `dev` branch
-* And then merge `main` into `dev` and push `dev` to origin
+  * Commit to your branch on GitHub (do **not** commit `dist/`).
+* Optional — create a pull request from your branch to `dev` for integration testing.
+* Create a pull request to `master`.
+* Check out `master`.
+* `npm version patch -m "message here"` (or `minor` / `major`).
+* Because `.npmrc` sets `ignore-scripts=true` (blocking automatic lifecycle hooks for supply-chain safety), run `npm run security:audit && npm run build` explicitly before publishing, or run `npm publish --access public --ignore-scripts=false`.
+* `dist/` is included in the published tarball via `"files": ["dist"]`.
+* Then switch to `dev`, merge `master` into `dev`, and push `dev` to `origin`.
+
+> **Future improvement — npm provenance (`--provenance`):** Publishing currently runs manually from a maintainer's machine. If publishing is later moved to GitHub Actions (on version tags), use `npm publish --provenance --access public` with npm Trusted Publishing so npmjs.com cryptographically verifies each release back to the exact repository commit.

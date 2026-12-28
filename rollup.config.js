@@ -1,28 +1,26 @@
 const pkg = require('./package.json')
 
-module.exports = {
-  input: './src/index.js',
-  output: [
-    {
-      file: pkg.main,
-      format: 'cjs',
+function bundle (input, file, format) {
+  return {
+    input,
+    output: {
+      file,
+      format,
       sourcemap: true,
       generatedCode: {
         constBindings: true
       }
     },
-    {
-      file: pkg.module,
-      format: 'es',
-      sourcemap: true,
-      generatedCode: {
-        constBindings: true
-      }
-    }
-  ],
-  external: [
-    ...Object.keys(pkg.dependencies || {}),
-    ...Object.keys(pkg.peerDependencies || {})
-  ],
-  plugins: []
+    external: [
+      'path',
+      'fs',
+      ...Object.keys(pkg.dependencies || {}),
+      ...Object.keys(pkg.peerDependencies || {})
+    ]
+  }
 }
+
+module.exports = [
+  bundle('./src/index.js', pkg.main, 'cjs'),
+  bundle('./src/index.mjs', pkg.module, 'es')
+]
