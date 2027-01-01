@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="markdown-fences hero banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#111d33"/>
+      <stop offset="100%" stop-color="#0d1b2a"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16233b" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0f1829" stop-opacity="0.94"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <rect width="1280" height="400" fill="url(#glowLeft)"/>
+  <rect width="1280" height="400" fill="url(#glowRight)"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1280" height="4" fill="url(#accentLine)"/>
+
+  <!-- Subtle fence post rails on left edge -->
+  <g stroke="#38bdf8" stroke-opacity="0.22" stroke-width="2">
+    <line x1="42" y1="68" x2="42" y2="332"/>
+    <line x1="56" y1="68" x2="56" y2="332"/>
+  </g>
+  <g fill="#38bdf8" fill-opacity="0.35">
+    <rect x="38" y="88" width="22" height="4" rx="2"/>
+    <rect x="38" y="198" width="22" height="4" rx="2"/>
+    <rect x="38" y="308" width="22" height="4" rx="2"/>
+  </g>
+
+  <!-- Main typography (left) -->
+  <g transform="translate(88, 92)">
+    <!-- Package scope eyebrow -->
+    <g>
+      <rect x="0" y="0" width="224" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="112" y="19" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">@psenger/markdown-fences</text>
+    </g>
+
+    <!-- Title -->
+    <text x="0" y="96" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">markdown-fences</text>
+
+    <!-- Tagline -->
+    <text x="0" y="140" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Inject JSDoc, tables of contents, files, and highlighted</text>
+    <text x="0" y="169" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400">code directly between HTML comment fences.</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 198)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="84" height="30" rx="15" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="42" y="20" text-anchor="middle" fill="#7dd3fc">JSDoc</text>
+
+      <rect x="96" y="0" width="68" height="30" rx="15" fill="#0c2c24" stroke="#34d399" stroke-opacity="0.5"/>
+      <text x="130" y="20" text-anchor="middle" fill="#6ee7b7">TOC</text>
+
+      <rect x="176" y="0" width="122" height="30" rx="15" fill="#2b2110" stroke="#fbbf24" stroke-opacity="0.5"/>
+      <text x="237" y="20" text-anchor="middle" fill="#fde68a">Code Fences</text>
+
+      <rect x="310" y="0" width="136" height="30" rx="15" fill="#1e293b" stroke="#94a3b8" stroke-opacity="0.45"/>
+      <text x="378" y="20" text-anchor="middle" fill="#e2e8f0">File Injection</text>
+    </g>
+  </g>
+
+  <!-- Right stylized Markdown fence card -->
+  <g transform="translate(760, 62)">
+    <!-- Soft shadow frame -->
+    <rect x="8" y="10" width="456" height="276" rx="14" fill="#020617" fill-opacity="0.45"/>
+    <!-- Card -->
+    <rect x="0" y="0" width="456" height="276" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Window chrome -->
+    <rect x="0" y="0" width="456" height="38" rx="14" fill="#1e293b" fill-opacity="0.65"/>
+    <rect x="0" y="24" width="456" height="14" fill="#1e293b" fill-opacity="0.65"/>
+    <line x1="0" y1="38" x2="456" y2="38" stroke="#334155" stroke-width="1"/>
+    <circle cx="22" cy="19" r="5" fill="#f87171" fill-opacity="0.85"/>
+    <circle cx="40" cy="19" r="5" fill="#fbbf24" fill-opacity="0.85"/>
+    <circle cx="58" cy="19" r="5" fill="#34d399" fill-opacity="0.85"/>
+    <text x="228" y="24" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">README.md</text>
+
+    <!-- Code lines showing fence markers + injected content -->
+    <g transform="translate(22, 66)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">
+      <text x="0" y="0" fill="#64748b"># My Library</text>
+
+      <!-- START_SECTION:toc -->
+      <rect x="-8" y="16" width="428" height="24" rx="4" fill="#0c2c24" fill-opacity="0.7"/>
+      <text x="0" y="33" fill="#6ee7b7">&lt;!--START_SECTION:toc--&gt;</text>
+      <text x="16" y="57" fill="#cbd5e1">- [Install](#install)  ·  [API](#api)</text>
+      <text x="0" y="81" fill="#6ee7b7">&lt;!--END_SECTION:toc--&gt;</text>
+
+      <!-- START_SECTION:jsdoc -->
+      <rect x="-8" y="96" width="428" height="24" rx="4" fill="#0f2942" fill-opacity="0.75"/>
+      <text x="0" y="113" fill="#7dd3fc">&lt;!--START_SECTION:jsdoc--&gt;</text>
+      <text x="16" y="137" fill="#e2e8f0">## API  →  generated markdown docs</text>
+      <text x="0" y="161" fill="#7dd3fc">&lt;!--END_SECTION:jsdoc--&gt;</text>
+
+      <!-- CODE FENCE -->
+      <text x="0" y="187" fill="#fde68a">&lt;!--START_CODE_FENCE_SECTION:js:file:...--&gt;</text>
+    </g>
+  </g>
+</svg>
