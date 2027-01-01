@@ -1,69 +1,100 @@
+<div align="center">
+
+![markdown-fences hero banner](./docs/assets/hero.png)
+
 # markdown-fences
 
-> Markdown-fences provides a set of utilities that create assist in workflow related to building
-> Markdown files, injecting content, table of contents, javascript documentation with metadata tags.
+**Assemble Markdown files automatically by injecting JSDoc, tables of contents, files, and syntax-highlighted code between HTML comment fences.**
 
-Features include:
+[![Node.js CI](https://github.com/psenger/markdown-fences/actions/workflows/test.yml/badge.svg)](https://github.com/psenger/markdown-fences/actions/workflows/test.yml)
+[![npm version](https://img.shields.io/npm/v/@psenger/markdown-fences.svg)](https://www.npmjs.com/package/@psenger/markdown-fences)
+[![Node >=22](https://img.shields.io/node/v/@psenger/markdown-fences.svg)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-1. readContents - an async read file.
-2. writeContents - an async write file.
-3. injectJsDoc - builds Markdown JSDocs and injects them into Markdown contents
-4. injectFileFencePosts - scans ( one pass ) a Markdown file and injects another content into
-   the position
-5. injectToc - Scans a markdown and injects a Table of contents.
-6. injectCodeFencePosts - scans ( one pass ) a Markdown file and injects another content into
-   the position surrounded with GitHub Language highlighting.
+[Installation](#installation) • [Quick start](#quick-start) • [Features](#features) • [API](#api) • [Contributing](#contributing)
 
-[![js-standard-style](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com)
+</div>
 
-## Table of Contents
-<!-- Start Generated markdown-toc -->
-- [markdown-fences](#markdown-fences)
-  * [Table of Contents](#table-of-contents)
-  * [Installation Instructions](#installation-instructions)
-  * [API](#api)
-    + [@psenger/markdown-fences](#psengermarkdown-fences)
-      - [@psenger/markdown-fences~readContents(file) ⇒ Promise.&lt;string&gt;](#psengermarkdown-fencesreadcontentsfile-%E2%87%92-promiseltstringgt)
-      - [@psenger/markdown-fences~writeContents(file, content, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fenceswritecontentsfile-content-options-%E2%87%92-promiseltvoidgt)
-      - [@psenger/markdown-fences~injectJsDoc(markdownContent, files, [jsDocOptions]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectjsdocmarkdowncontent-files-jsdocoptions-%E2%87%92-promiseltstringgt)
-      - [@psenger/markdown-fences~injectFileFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectfilefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
-      - [@psenger/markdown-fences~injectCodeFencePosts(markdownContent, baseDir, [options]) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjectcodefencepostsmarkdowncontent-basedir-options-%E2%87%92-promiseltstringgt)
-      - [@psenger/markdown-fences~injectToc(markdownContent) ⇒ Promise.&lt;String&gt;](#psengermarkdown-fencesinjecttocmarkdowncontent-%E2%87%92-promiseltstringgt)
-      - [@psenger/markdown-fences~generateMarkDownFile(markdownFile, [newMarkdownFile], baseDir, indexes, [options]) ⇒ Promise.&lt;void&gt;](#psengermarkdown-fencesgeneratemarkdownfilemarkdownfile-newmarkdownfile-basedir-indexes-options-%E2%87%92-promiseltvoidgt)
-  * [JavaScript Documentation - Overrides](#javascript-documentation---overrides)
-  * [JavaScript Documentation - JSDoc documentation is missing](#javascript-documentation---jsdoc-documentation-is-missing)
-  * [Contributing](#contributing)
-    + [Rules](#rules)
-  * [Deployment Steps](#deployment-steps)
-  * [License](#license)
-  * [Acknowledgments](#acknowledgments)
-    + [Dependencies](#dependencies)
-    + [Development Dependencies](#development-dependencies)
-<!-- End Generated markdown-toc -->
+---
 
-## Installation Instructions
+Keep READMEs, guides, and API documentation in sync with your source code
+without hand-copying snippets. Place HTML comment fence markers inside a
+Markdown file and let `@psenger/markdown-fences` populate each section in place
+using either ES modules or CommonJS.
+
+## Features
+
+- **`injectJsDoc`** — renders JSDoc from source files via `jsdoc-to-markdown`
+  into `<!--START_SECTION:jsdoc-->` fences.
+- **`injectToc`** — generates and injects a table of contents via `markdown-toc`
+  into `<!--START_SECTION:toc-->` fences.
+- **`injectFileFencePosts`** — embeds another file directly between
+  `<!--START_SECTION:<path>-->` fences.
+- **`injectCodeFencePosts`** — embeds a file wrapped in a fenced code block with
+  optional GitHub language highlighting.
+- **`generateMarkDownFile`** — runs the full pipeline across a template file and
+  writes the assembled Markdown output.
+- **`readContents` / `writeContents`** — async file read/write helpers.
+
+## Installation
+
+Requires **Node.js `>=22`**.
 
 ```bash
 npm install @psenger/markdown-fences --save
 ```
 
-or
+Or with Yarn:
 
 ```bash
 yarn add @psenger/markdown-fences
 ```
 
+## Quick start
+
 **ES modules**
 
 ```js
 import { generateMarkDownFile } from '@psenger/markdown-fences'
+
+await generateMarkDownFile(
+  './.README.md',
+  './README.md',
+  '.',
+  ['./src/index.js']
+)
 ```
 
 **CommonJS**
 
 ```js
 const { generateMarkDownFile } = require('@psenger/markdown-fences')
+
+await generateMarkDownFile(
+  './.README.md',
+  './README.md',
+  '.',
+  ['./src/index.js']
+)
 ```
+
+Example fence markers inside your source Markdown template:
+
+```markdown
+<!--START_SECTION:toc-->
+<!--END_SECTION:toc-->
+
+<!--START_SECTION:jsdoc-->
+<!--END_SECTION:jsdoc-->
+
+<!--START_SECTION:tutorials/basic-usage.md-->
+<!--END_SECTION:tutorials/basic-usage.md-->
+
+<!--START_CODE_FENCE_SECTION:javascript:file:example.js-->
+<!--END_CODE_FENCE_SECTION:javascript:file:example.js-->
+```
+
+See [tutorials/basic-usage.md](./tutorials/basic-usage.md) for a walkthrough.
 
 ## API
 
@@ -109,9 +140,6 @@ Write the given contents ( Markdown as a string ) to the given file.
 
 #### @psenger/markdown-fences~injectJsDoc(markdownContent, files, [jsDocOptions]) ⇒ <code>Promise.&lt;String&gt;</code>
 Insert JavaScript Documentation into these fences.
-
-Warning: this code uses an old version of [jsdoc](https://github.com/jsdoc/jsdoc) throw
-several other APIS. And it will not support any
 
 **Kind**: inner method of [<code>@psenger/markdown-fences</code>](#module_@psenger/markdown-fences)
 **Returns**: <code>Promise.&lt;String&gt;</code> - - The processed content.
@@ -215,125 +243,72 @@ Generate a Markdown File, processing all the fences.
 
 <!-- Stop Generated by documentation.js. -->
 
-## JavaScript Documentation - Overrides
+## JSDoc options and troubleshooting
 
-Generating JavaScript Documentation is extremely difficult. This module has gone through a
-several solutions and the current release uses the library [Jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown/)
+### Default `jsdoc-to-markdown` options
 
-_jsdoc-to-markdown_ has many features and functions. The function used to render JS Docs
-is `jsdoc2md.render`. This function offers a variety of options to control the output. With
-a mind to offer sensible defaults yet provide full access to the user these are the defaults,
-you can provide a object to override it.
+You can override any option passed to `jsdoc2md.render` via `jsDocOptions`:
 
-Defaults are:
-
-| Attribute              | Value     |
-|:-----------------------|:----------|
-| `heading-depth`        | 2         |
+| Attribute              | Default   |
+| :--------------------- | :-------- |
+| `heading-depth`        | `2`       |
 | `module-index-format`  | `table`   |
 | `global-index-format`  | `table`   |
 | `property-list-format` | `table`   |
 | `member-index-format`  | `grouped` |
 
+### Missing JSDoc modules
 
-## JavaScript Documentation - JSDoc documentation is missing
+Annotate each module with `@module` so `jsdoc-to-markdown` includes it (see
+[Annotating a Module](https://github.com/jsdoc2md/jsdoc-to-markdown/wiki/How-to-document-an-ES2015-module-(single-default-export))):
 
-Your modules might go missing, to prevent this you need to annotate it with `@moduel` see [Annotating a Module](https://github.com/jsdoc2md/jsdoc-to-markdown/wiki/How-to-document-an-ES2015-module-(single-default-export))
-for an explanation of the problem.
-
-E.g.
-```
+```js
 /**
  * A module for adding two values.
  * @module add-two-values
  */
 ```
 
-**Additionally**, directories that start with `_` are skipped, this is yet another feature, that
-doesnt make sense till you understand this is the traditional way to skip files for JSDoc ( the
-code used under the cover. )
-
-E.g.
-```
-./src/__test__/*.js  <- wont be scanned.
-./src/_harnes_/*.js  <- wont be scanned.
-```
+Directories starting with `_` (for example `./src/__test__/*.js` or
+`./src/_harness_/*.js`) are skipped by JSDoc by convention.
 
 ## Contributing
 
-Thanks for contributing! 😁 Here are some rules that will make your change to
-markdown-fences fruitful.
-
-### Rules
-
-* Raise a ticket using one of the [GitHub issue templates](https://github.com/psenger/markdown-fences/issues/new/choose) so the feature or bug can be discussed:
-  * **Bug Report** ([`.github/ISSUE_TEMPLATE/bug_report.md`](.github/ISSUE_TEMPLATE/bug_report.md)) — report bugs or unexpected behavior
-  * **Feature Request** ([`.github/ISSUE_TEMPLATE/feature_request.md`](.github/ISSUE_TEMPLATE/feature_request.md)) — propose new features or enhancements
-* Pull requests are welcome, but must be accompanied by a ticket approved by the repo owner
-* You are expected to add a unit test or two to cover the proposed changes.
-* Please run the tests and make sure tests are all passing before submitting your pull request
-* Do as the Romans do and stick with existing whitespace and formatting conventions (i.e., tabs instead of spaces, etc)
-  * we have provided the following: `.editorconfig` and `.eslintrc`
-  * Don't tamper with or change `.editorconfig` and `.eslintrc`
-* Please consider adding an example under examples/ that demonstrates any new functionality
-
-## Deployment Steps
-
-**NOTE** I tried to make a `.REDME.md` and build it with tags but there are so many tags within
-the code it doesn't work very well. I think going forward I think we should make `README.md` to
-make individual parts.
-
-These are notes for deploying to NPM. I used `npmrc` to manage my NPM identities
-(`npm i npmrc -g` to install ). Then I created a new profile called `public` with
-(`npmrc -c public`) and then switch to it with `npmrc public`.
-
-* create a pull request from `dev` to `main`
-* check out `main`
-* `npm version patch -m "message here" or minor`
-* `npm publish --access public`
-* Then switch to `dev` branch
-* And then merge `main` into `dev` and push `dev` to origin
+Contributions, bug reports, and feature requests are welcome. See
+[CONTRIBUTING.md](./CONTRIBUTING.md) for the workflow, branching rules, testing
+and security gates, and release checklist.
 
 ## License
 
-MIT License
-
-Copyright (c) 2021 Philip A Senger
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+[MIT](./LICENSE) © Philip A Senger
 
 ## Acknowledgments
 
-This project directly uses the following open-source packages:
+This project directly uses the following open-source packages (see
+[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the full generated list):
 
 ### Dependencies
 
-- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) - MIT License
-- [markdown-toc](https://github.com/jonschlinkert/markdown-toc) - MIT License
+- [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown) — MIT License
+- [markdown-toc](https://github.com/jonschlinkert/markdown-toc) — MIT License
 
-### Development Dependencies
+### Development dependencies
 
-- [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped) - MIT License
-- [auto-changelog](https://github.com/CookPete/auto-changelog) - MIT License
-- [eslint](https://github.com/eslint/eslint) - MIT License
-- [jest](https://github.com/jestjs/jest) - MIT License
-- [neostandard](https://github.com/neostandard/neostandard) - MIT License
-- [rimraf](https://github.com/isaacs/rimraf) - BlueOak-1.0.0 License
-- [rollup](https://github.com/rollup/rollup) - MIT License
-- [tmp](https://github.com/raszi/node-tmp) - MIT License
+- [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped) — MIT License
+- [auto-changelog](https://github.com/CookPete/auto-changelog) — MIT License
+- [eslint](https://github.com/eslint/eslint) — MIT License
+- [jest](https://github.com/jestjs/jest) — MIT License
+- [neostandard](https://github.com/neostandard/neostandard) — MIT License
+- [rimraf](https://github.com/isaacs/rimraf) — BlueOak-1.0.0 License
+- [rollup](https://github.com/rollup/rollup) — MIT License
+- [tmp](https://github.com/raszi/node-tmp) — MIT License
+
+---
+
+<div align="center">
+
+**Keep your Markdown docs grounded in your source code.**
+
+[Report Bug](https://github.com/psenger/markdown-fences/issues/new?template=bug_report.md) • [Request Feature](https://github.com/psenger/markdown-fences/issues/new?template=feature_request.md) • [Changelog](./CHANGELOG.md)
+
+</div>

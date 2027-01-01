@@ -5,6 +5,8 @@
 *.seed
 *.tgz
 *.tsbuildinfo
+.DS_Store
+**/.DS_Store
 .cache
 .cache/
 .dynamodb/
