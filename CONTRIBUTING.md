@@ -40,27 +40,26 @@ before implementation begins.
 ```mermaid
 flowchart LR
   A["Open issue"] --> B["CODEOWNERS triage<br/>and approval"]
-  B --> C["Cut branch<br/>from master"]
+  B --> C["Cut branch<br/>from main"]
   C --> D["Implement + tests<br/>(failing test first for bugs)"]
   D --> E["Run lint, tests,<br/>audit, and diff scan"]
   E --> F["Open PR with<br/>Closes #n"]
   F --> G["Review + CI<br/>(Node.js CI & CodeQL)"]
-  G --> H["Merge to master<br/>(branch deleted)"]
-  H --> I["Release & sync<br/>master to dev"]
+  G --> H["Merge to main<br/>(branch deleted)"]
+  H --> I["Tag & publish<br/>release"]
 ```
 
 - **New feature:** open a feature request → get `@psenger` approval → cut a
-  branch from `master` → implement with unit tests and doc updates → open PR →
+  branch from `main` → implement with unit tests and doc updates → open PR →
   pass CI and review → merge.
 - **Bug fix:** open a bug report → reproduce with a failing test first → cut a
-  branch from `master` → apply the minimal fix → verify all checks pass → open
+  branch from `main` → apply the minimal fix → verify all checks pass → open
   PR → merge.
 
 ## Branching strategy, cutting branches, and commit conventions
 
-- **Model:** **GitHub Flow** with an optional long-lived `dev` integration
-  branch.
-- **Default branch:** `master` (optional integration branch: `dev`).
+- **Model:** **GitHub Flow** (single long-lived branch).
+- **Default branch:** `main`.
 - **PR merge methods:** merge commit, squash, and rebase are all enabled on
   GitHub. Merged head branches are deleted automatically
   (`deleteBranchOnMerge: true`).
@@ -69,19 +68,19 @@ flowchart LR
 
 ### How to cut a branch
 
-Sync `master` and branch using the issue number in kebab-case:
+Sync `main` and branch using the issue number in kebab-case:
 
 ```bash
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git checkout -b <issue-number>-<short-kebab-description>
 ```
 
-Example: `git checkout -b 54-docs-assets-readme-contributing`.
+Example: `git checkout -b 56-migrate-to-main-branch`.
 
 ### Active GitHub ruleset (`main`, ID `11183746`)
 
-Verified against GitHub repository settings on `~DEFAULT_BRANCH` (`master`):
+Verified against GitHub repository settings on `~DEFAULT_BRANCH` (`main`):
 
 - Blocks branch deletion and non-fast-forward force pushes.
 - Requires pull requests with **1 approving review** (`dismiss_stale_reviews_on_push: true`).
@@ -89,7 +88,7 @@ Verified against GitHub repository settings on `~DEFAULT_BRANCH` (`master`):
 - `require_code_owner_review` is currently `false` (all paths still list `@psenger`
   in [CODEOWNERS](./.github/CODEOWNERS)).
 - Repository admins can bypass the ruleset.
-- Classic branch protection on `master` is not configured; protection is
+- Classic branch protection on `main` is not configured; protection is
   enforced via the ruleset above.
 
 ## Getting started with development
@@ -118,8 +117,8 @@ npm run security:audit
 
 1. Confirm your branch is linked to an approved issue and keep the diff minimal.
 2. Run all verification commands (including `npm run security:scan`).
-3. Open a pull request against `master` (or `dev` for optional integration
-   testing) and include `Closes #<issue-number>` in the description.
+3. Open a pull request against `main` and include `Closes #<issue-number>` in
+   the description.
 4. Explain *why* each file changed. External pull requests require maintainer
    approval before CI workflows run and are reviewed line by line.
 
@@ -130,7 +129,7 @@ in this repository yet. AI coding agents contribute under the same rules as
 humans, following four phases:
 
 1. **Plan:** read the approved issue and inspect the relevant code/docs.
-2. **Implement:** work on a branch cut from `master` with minimal, scoped edits.
+2. **Implement:** work on a branch cut from `main` with minimal, scoped edits.
 3. **Verify:** run `npm run test:lint`, `npm test`, `npm run security:audit`,
    and `npm run security:scan`.
 4. **Review:** open a PR linking the issue and summarize changes and test output.
@@ -187,7 +186,7 @@ test that reproduces the bug. Because tests run against the compiled bundles in
 | `npm test` | Rebuilds `dist/`, runs `node --test test/entry-points.mjs`, and runs Jest on `src` |
 | `npm run test:cover` | Jest with coverage report (do not decrease coverage) |
 | `npm run security:audit` | Runs `npm audit --audit-level=high && npm audit signatures` |
-| `npm run security:scan` | Scans git diff for risky patterns, secrets, and invisible Unicode (e.g. `node scripts/scan-diff.mjs --range master..HEAD`) |
+| `npm run security:scan` | Scans git diff for risky patterns, secrets, and invisible Unicode (e.g. `node scripts/scan-diff.mjs --range main..HEAD`) |
 | `npm run build:docs` | Regenerates JSDoc HTML under `docs/` from `src/index.js` and `tutorials/` |
 
 ### CI workflows
@@ -228,7 +227,7 @@ The published tarball includes `dist/` via `"files": ["dist"]` in
 
 ### Release checklist
 
-1. Ensure all changes are merged to `master` via pull request.
+1. Ensure all changes are merged to `main` via pull request.
 2. Refresh docs if API or dependencies changed:
    - Regenerate API section in `README.md`: `npx jsdoc2md ./src/index.js -d 3`
      (paste between the `Start Generated by documentation.js` / `Stop Generated`
@@ -238,7 +237,7 @@ The published tarball includes `dist/` via `"files": ["dist"]` in
    - Regenerate HTML docs: `npm run build:docs` (note: `npm test` calls `clean`,
      which deletes `docs/`, so regenerate `docs/` afterward if needed).
 3. Switch to your npm publish profile if using `npmrc` (e.g., `npmrc public`).
-4. On `master`, bump the version and update `CHANGELOG.md` via `auto-changelog`:
+4. On `main`, bump the version and update `CHANGELOG.md` via `auto-changelog`:
    ```bash
    npm version patch -m "chore: release %s"
    ```
@@ -249,7 +248,7 @@ The published tarball includes `dist/` via `"files": ["dist"]` in
    npm run security:audit && npm run build
    npm publish --access public
    ```
-6. Sync `master` back into `dev` and push `dev` to `origin`.
+6. Push `main` and the new release tag to `origin` (`git push origin main --follow-tags`).
 
 > **Future improvement:** When publishing moves from local machines to GitHub
 > Actions on version tags, switch to `npm publish --provenance --access public`
